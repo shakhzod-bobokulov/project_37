@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tic-Tac-Toe — Bobokulov Shakhzod</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="top">
+    <h1>➕➖ Tic-Tac-Toe</h1>
+    <div class="tools">
+      <span class="muted small">PvP yoki AI bilan o‘ynang</span>
+      <button id="themeBtn" class="btn ghost" title="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left: controls & score -->
+    <aside class="panel">
+      <form id="form" class="form" autocomplete="off">
+        <label class="row">
+          <span>Mode</span>
+          <select id="mode">
+            <option value="pvp">Player vs Player</option>
+            <option value="ai" selected>Player vs AI</option>
+          </select>
+        </label>
+
+        <div class="grid">
+          <label class="row">
+            <span>Player mark</span>
+            <select id="playerMark">
+              <option value="X" selected>X (first)</option>
+              <option value="O">O</option>
+            </select>
+          </label>
+
+          <label class="row">
+            <span>AI strength</span>
+            <select id="aiLevel">
+              <option value="smart" selected>Smart (minimax)</option>
+              <option value="easy">Easy (random)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="newRoundBtn" class="btn">New round</button>
+          <button id="resetScoreBtn" class="btn ghost" type="button">Reset score</button>
+        </div>
+      </form>
+
+      <div class="score">
+        <div class="srow"><span>❌ X</span><b id="scoreX">0</b></div>
+        <div class="srow"><span>⭕ O</span><b id="scoreO">0</b></div>
+        <div class="srow"><span>🤝 Draw</span><b id="scoreD">0</b></div>
+      </div>
+
+      <p id="status" class="status">Turn: <b>X</b></p>
+    </aside>
+
+    <!-- Board -->
+    <section class="card board-wrap">
+      <div id="board" class="board" role="grid" aria-label="Tic Tac Toe board">
+        <!-- 9 cells -->
+        <button class="cell" data-i="0" aria-label="cell 1" role="gridcell"></button>
+        <button class="cell" data-i="1" aria-label="cell 2" role="gridcell"></button>
+        <button class="cell" data-i="2" aria-label="cell 3" role="gridcell"></button>
+        <button class="cell" data-i="3" aria-label="cell 4" role="gridcell"></button>
+        <button class="cell" data-i="4" aria-label="cell 5" role="gridcell"></button>
+        <button class="cell" data-i="5" aria-label="cell 6" role="gridcell"></button>
+        <button class="cell" data-i="6" aria-label="cell 7" role="gridcell"></button>
+        <button class="cell" data-i="7" aria-label="cell 8" role="gridcell"></button>
+        <button class="cell" data-i="8" aria-label="cell 9" role="gridcell"></button>
+      </div>
+
+      <div id="overlay" class="overlay hidden">
+        <div id="overlayMsg" class="overlay-msg">Win!</div>
+        <button id="playAgainBtn" class="btn">Play again</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    © 2025 • Built by <b>Bobokulov Shakhzod</b>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
